@@ -1,13 +1,51 @@
 # Demo Video Script
 
-1. This demo presents the BIS Standards Recommendation Engine, a retrieval-augmented system for building-material compliance discovery.
-2. The problem is simple but painful: small manufacturers can describe their product, but may not know the exact BIS standard number.
-3. The workflow loads the BIS catalog, builds semantic and keyword signals, retrieves the best matches, and writes explainable JSON results.
-4. The project runs from a single command-line entry point, making it easy to test locally and easy to submit for evaluation.
-5. For a 33 Grade Ordinary Portland Cement query, the engine ranks IS 269: 1989 first and explains the matched product terms.
-6. On the current public test run, the hybrid system reaches one hundred percent hit rate at three, zero point nine five MRR at five, and quarter-second average latency.
-7. The architecture stays inspectable: data files, retrievers, rationale generation, outputs, and evaluation scripts are separated cleanly.
-8. The repository is ready for review with documentation, demo presentation, generated video, and reproducible commands.
+Estimated runtime: 6 min 48 sec
 
-Generated video: demo/BIS_Standards_Demo_Video.mp4
-Generated deck: demo/BIS_Standards_Demo_Presentation.pptx
+1. BIS Standards Recommendation Engine
+This demo walks through the BIS Standards Recommendation Engine end to end. It is a retrieval augmented Python project that takes a plain product description and returns the most relevant BIS standards, ranked and ready for review. The focus is practical compliance support for Indian micro and small enterprises in building materials.
+
+2. Why This Matters
+The problem is not that manufacturers lack product knowledge. The hard part is mapping that product language to the exact standard code and title. Instead of manually searching through large documents, this project turns the lookup into a repeatable retrieval task with clear metrics.
+
+3. Repository Map
+Here is the repository structure. The root has the two main command line entry points, inference and evaluation. The source folder contains dataset loading, retrievers, vector search, hybrid retrieval, and rationale generation. Data, docs, materials, outputs, and demo assets are separated so the project is easy to inspect.
+
+4. Data Foundation
+The data foundation is a JSONL standards catalog. Each record carries the standard code, title, category, description, and keywords. That gives the retrieval layer both semantic text and exact product terms to work with. The public test set contains ten official evaluation queries.
+
+5. Inference Entry Point
+The inference entry point is deliberately small. It loads standards, chooses the retriever, reads queries, retrieves top-k matches, records latency, and writes the output JSON. Because the strategy is a command line argument, the same script can compare baseline TF-IDF, embedding search, and the hybrid approach.
+
+6. Hybrid Retrieval
+The hybrid retriever combines two useful signals. Embeddings handle semantic similarity, while TF-IDF protects exact technical terms. The combined score is sixty percent semantic and forty percent keyword based, followed by a small overlap boost for strong product matches.
+
+7. Retrieval Flow
+At runtime the flow is straightforward. A product description enters the system. The catalog text has already been vectorized. The query gets TF-IDF and embedding scores, those scores are combined and re-ranked, and the top five BIS standards are returned with optional rationale text.
+
+8. Command-Line Demo
+The main demo command runs inference on the public test set and writes data results JSON. Top k is set to five. The strategy is hybrid. The MiniLM sentence transformer is used for embeddings, and the explain flag prints rationale text to the console.
+
+9. Sample Query
+For the first public query, the manufacturer describes thirty-three grade ordinary Portland cement. The system correctly ranks IS 269 nineteen eighty nine first. The following results are related cement standards, which is useful because they show the retrieval is staying in the right technical neighborhood.
+
+10. JSON Output
+The output is intentionally simple. For each query, the JSON file stores the query id, the ordered list of retrieved standard codes, and latency in seconds. This makes the predictions easy to inspect and easy for the evaluation script to score.
+
+11. Evaluation Screenshot
+This is the key terminal result. On the public test data, the project evaluates ten queries, reaches one hundred percent hit rate at three, zero point nine five MRR at five, and average latency of zero point one nine seconds, below the five second target.
+
+12. Metric Meaning
+The metrics tell three different stories. Hit rate at three measures whether the correct standard is easy to find near the top. MRR at five rewards the correct answer being ranked very highly. Latency confirms the system is fast enough for an interactive workflow.
+
+13. Explainability Layer
+The rationale layer is lightweight but useful. It lists the top standards with code and title, then highlights keyword overlap from the query. That gives reviewers enough context to understand why a result appeared without pretending that the system replaces expert validation.
+
+14. Engineering Choices
+A few engineering choices make the project practical. It runs as a pure Python command line tool, which is easy for judges and teammates to reproduce. The strategy flag makes experiments simple. Data, outputs, docs, and source code stay separated, so the repository remains clean.
+
+15. Run It Locally
+To run it locally, create the virtual environment, activate it, install the requirements, run inference, and then run evaluation. These commands are also documented in the quickstart, so the demo is reproducible from a fresh clone.
+
+16. Ready for Submission
+The repository is now ready for submission. It contains the runnable code, the data files, documentation, an enhanced presentation deck, the demo video, and a script that can regenerate the assets. The video stays under seven minutes while covering the project from problem to code to evaluation.

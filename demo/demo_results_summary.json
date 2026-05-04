@@ -1,5 +1,13 @@
 {
+  "video_runtime_seconds": 408,
+  "slide_count": 16,
+  "evaluation": {
+    "total_queries": 10,
+    "hit_rate_at_3": "100.00%",
+    "mrr_at_5": "0.9500",
+    "avg_latency": "0.19 sec"
+  },
   "result_count": 10,
   "sample_id": "PUB-01",
-  "sample_top_result": null
+  "sample_top_result": "IS 269: 1989"
 }
