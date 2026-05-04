@@ -1,0 +1,13 @@
+# Demo Video Script
+
+1. This demo presents the BIS Standards Recommendation Engine, a retrieval-augmented system for building-material compliance discovery.
+2. The problem is simple but painful: small manufacturers can describe their product, but may not know the exact BIS standard number.
+3. The workflow loads the BIS catalog, builds semantic and keyword signals, retrieves the best matches, and writes explainable JSON results.
+4. The project runs from a single command-line entry point, making it easy to test locally and easy to submit for evaluation.
+5. For a 33 Grade Ordinary Portland Cement query, the engine ranks IS 269: 1989 first and explains the matched product terms.
+6. On the current public test run, the hybrid system reaches one hundred percent hit rate at three, zero point nine five MRR at five, and quarter-second average latency.
+7. The architecture stays inspectable: data files, retrievers, rationale generation, outputs, and evaluation scripts are separated cleanly.
+8. The repository is ready for review with documentation, demo presentation, generated video, and reproducible commands.
+
+Generated video: demo/BIS_Standards_Demo_Video.mp4
+Generated deck: demo/BIS_Standards_Demo_Presentation.pptx
