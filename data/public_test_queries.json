@@ -1,0 +1,27 @@
+[
+  {
+    "id": "q1",
+    "query": "A ready-mix concrete producer needs compliance standards for reinforced beams and columns in a commercial building.",
+    "expected_standards": ["IS 456:2000", "IS 1786:2022", "IS 383:2016"]
+  },
+  {
+    "id": "q2",
+    "query": "Quality requirements for cement used in high-strength structural concrete and mortar.",
+    "expected_standards": ["IS 269:2015", "IS 8112:2013", "IS 456:2000"]
+  },
+  {
+    "id": "q3",
+    "query": "Testing the particle size and absorption of sand and gravel for concrete aggregate mixes.",
+    "expected_standards": ["IS 383:2016", "IS 2386-1:1963", "IS 2386-3:1963"]
+  },
+  {
+    "id": "q4",
+    "query": "Requirements for high-strength deformed steel rebars used in reinforced concrete columns.",
+    "expected_standards": ["IS 1786:2022", "IS 456:2000"]
+  },
+  {
+    "id": "q5",
+    "query": "A masonry contractor needs the correct sand specification for mortar and plaster work.",
+    "expected_standards": ["IS 12089:2012", "IS 383:2016"]
+  }
+]
